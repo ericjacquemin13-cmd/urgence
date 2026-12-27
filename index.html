@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secours France - Appels d'urgence</title>
+    <meta name="theme-color" content="#dc2626">
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f3f4f6;
+            color: #1f2937;
+            margin: 0;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #dc2626;
+            margin-bottom: 8px;
+            font-size: 1.5rem;
+            text-align: center;
+        }
+        p.subtitle {
+            font-size: 0.9rem;
+            color: #4b5563;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            max-width: 400px;
+        }
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.1s;
+        }
+        .btn:active {
+            transform: scale(0.98);
+        }
+        .btn-info {
+            display: flex;
+            flex-direction: column;
+        }
+        .btn-title {
+            font-size: 1.2rem;
+        }
+        .btn-desc {
+            font-size: 0.8rem;
+            font-weight: normal;
+            opacity: 0.9;
+        }
+        .btn-num {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+        .samu { background-color: #0284c7; }
+        .police { background-color: #1e3a8a; }
+        .pompiers { background-color: #dc2626; }
+        .europe { background-color: #b91c1c; }
+        .sms { background-color: #4b5563; }
+        .note {
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: #6b7280;
+            text-align: center;
+            max-width: 400px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🚨 Secours France</h1>
+    <p class="subtitle">Appuyez sur un bouton pour lancer l'appel immédiat</p>
+
+    <div class="grid">
+        <a href="tel:112" class="btn europe">
+            <div class="btn-info">
+                <span class="btn-title">Urgences Europe</span>
+                <span class="btn-desc">Toute urgence (fonctionne sans SIM)</span>
+            </div>
+            <span class="btn-num">112</span>
+        </a>
+
+        <a href="tel:15" class="btn samu">
+            <div class="btn-info">
+                <span class="btn-title">SAMU</span>
+                <span class="btn-desc">Urgence médicale, malaise</span>
+            </div>
+            <span class="btn-num">15</span>
+        </a>
+
+        <a href="tel:18" class="btn pompiers">
+            <div class="btn-info">
+                <span class="btn-title">Pompiers</span>
+                <span class="btn-desc">Incendie, accident, péril</span>
+            </div>
+            <span class="btn-num">18</span>
+        </a>
+
+        <a href="tel:17" class="btn police">
+            <div class="btn-info">
+                <span class="btn-title">Police / Gendarmerie</span>
+                <span class="btn-desc">Agression, vol, trouble public</span>
+            </div>
+            <span class="btn-num">17</span>
+        </a>
+
+        <a href="sms:114" class="btn sms">
+            <div class="btn-info">
+                <span class="btn-title">Urgence SMS</span>
+                <span class="btn-desc">Sourds, malentendants ou silence requis</span>
+            </div>
+            <span class="btn-num">114</span>
+        </a>
+    </div>
+
+    <p class="note">
+        En cas de détresse, restez calme, donnez votre localisation précise et ne raccrochez pas avant que l'opérateur ne vous y invite.
+    </p>
+
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+    </script>
+</body>
+</html>
