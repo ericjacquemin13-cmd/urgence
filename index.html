@@ -7,6 +7,9 @@
     <meta name="theme-color" content="#dc2626">
     <link rel="manifest" href="manifest.json">
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             background-color: #f3f4f6;
@@ -16,18 +19,18 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            min-height: 100vh;
         }
         h1 {
             color: #dc2626;
-            margin-bottom: 6px;
-            font-size: 1.5rem;
+            margin: 8px 0 6px;
+            font-size: 1.6rem;
             text-align: center;
         }
         p.subtitle {
             font-size: 0.9rem;
             color: #4b5563;
-            margin-top: 0;
-            margin-bottom: 20px;
+            margin: 0 0 20px;
             text-align: center;
         }
         .grid {
@@ -53,14 +56,25 @@
         .btn:active {
             transform: scale(0.98);
         }
-        /* Style de l'image PNG de chaque service */
         .service-img {
-            width: 48px;
-            height: 48px;
+            width: 50px;
+            height: 50px;
             border-radius: 10px;
             object-fit: cover;
             background-color: white;
             padding: 4px;
+            flex-shrink: 0;
+        }
+        .service-fallback {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            background-color: white;
+            color: #111827;
+            font-size: 1.6rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
             flex-shrink: 0;
         }
         .btn-info {
@@ -70,24 +84,27 @@
         }
         .btn-title {
             font-size: 1.15rem;
+            line-height: 1.2;
         }
         .btn-desc {
             font-size: 0.78rem;
             font-weight: normal;
             opacity: 0.92;
+            margin-top: 2px;
         }
         .btn-right {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            background: rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.2);
             padding: 6px 10px;
             border-radius: 10px;
-            min-width: 58px;
+            min-width: 62px;
+            flex-shrink: 0;
         }
         .btn-num {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
             font-weight: 900;
             line-height: 1.1;
         }
@@ -97,10 +114,10 @@
             fill: currentColor;
             margin-top: 2px;
         }
-        .samu { background-color: #0284c7; }
-        .police { background-color: #1e3a8a; }
-        .pompiers { background-color: #dc2626; }
         .europe { background-color: #b91c1c; }
+        .samu { background-color: #0284c7; }
+        .pompiers { background-color: #dc2626; }
+        .police { background-color: #1e3a8a; }
         .sms { background-color: #4b5563; }
         .note {
             margin-top: 24px;
@@ -108,6 +125,7 @@
             color: #6b7280;
             text-align: center;
             max-width: 420px;
+            line-height: 1.4;
         }
     </style>
 </head>
@@ -119,66 +137,71 @@
     <div class="grid">
         <!-- 112 -->
         <a href="tel:112" class="btn europe">
-            <img src="images/112.png" alt="Logo 112" class="service-img">
+            <img src="images/112.png" alt="112" class="service-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="service-fallback">🇪🇺</div>
             <div class="btn-info">
                 <span class="btn-title">Urgences Europe</span>
                 <span class="btn-desc">Toute urgence (sans carte SIM)</span>
             </div>
             <div class="btn-right">
                 <span class="btn-num">112</span>
-                <svg class="action-icon" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+                <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
             </div>
         </a>
 
         <!-- 15 -->
         <a href="tel:15" class="btn samu">
-            <img src="images/15.png" alt="Logo SAMU" class="service-img">
+            <img src="images/15.png" alt="SAMU" class="service-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="service-fallback">🚑</div>
             <div class="btn-info">
                 <span class="btn-title">SAMU</span>
                 <span class="btn-desc">Urgence médicale, malaise</span>
             </div>
             <div class="btn-right">
                 <span class="btn-num">15</span>
-                <svg class="action-icon" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+                <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
             </div>
         </a>
 
         <!-- 18 -->
         <a href="tel:18" class="btn pompiers">
-            <img src="images/18.png" alt="Logo Pompiers" class="service-img">
+            <img src="images/18.png" alt="Pompiers" class="service-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="service-fallback">🚒</div>
             <div class="btn-info">
                 <span class="btn-title">Pompiers</span>
                 <span class="btn-desc">Incendie, accident, péril</span>
             </div>
             <div class="btn-right">
                 <span class="btn-num">18</span>
-                <svg class="action-icon" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+                <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
             </div>
         </a>
 
         <!-- 17 -->
         <a href="tel:17" class="btn police">
-            <img src="images/17.png" alt="Logo Police" class="service-img">
+            <img src="images/17.png" alt="Police" class="service-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="service-fallback">🚓</div>
             <div class="btn-info">
                 <span class="btn-title">Police / Gendarmerie</span>
                 <span class="btn-desc">Agression, vol, trouble public</span>
             </div>
             <div class="btn-right">
                 <span class="btn-num">17</span>
-                <svg class="action-icon" viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
+                <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></svg>
             </div>
         </a>
 
         <!-- 114 (SMS) -->
         <a href="sms:114" class="btn sms">
-            <img src="images/114.png" alt="Logo 114" class="service-img">
+            <img src="images/114.png" alt="114 SMS" class="service-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="service-fallback">💬</div>
             <div class="btn-info">
                 <span class="btn-title">Urgence SMS</span>
                 <span class="btn-desc">Sourds, malentendants ou silence</span>
             </div>
             <div class="btn-right">
                 <span class="btn-num">114</span>
-                <svg class="action-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                <svg class="action-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
             </div>
         </a>
     </div>
@@ -189,7 +212,7 @@
 
     <script>
         if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('sw.js');
+            navigator.serviceWorker.register('./sw.js');
         }
     </script>
 </body>
