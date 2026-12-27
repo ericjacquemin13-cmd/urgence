@@ -1,8 +1,9 @@
-const CACHE_NAME = 'secours-v3';
+const CACHE_NAME = 'secours-v4';
 const FILES_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './images/urgence.png',
   './images/112.png',
   './images/15.png',
   './images/18.png',
