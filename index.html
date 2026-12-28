@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Secours France - Appels d'urgence</title>
+    <title>Secours France - Appels d'urgence & Gestes de premiers secours</title>
     <meta name="theme-color" content="#dc2626">
     
     <!-- Icône d'installation et onglet -->
@@ -199,6 +199,18 @@
             color: #374151;
             border-top: 1px solid #f3f4f6;
         }
+        /* Schémas de gestes */
+        .geste-img {
+            width: 100%;
+            height: auto;
+            max-height: 240px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin: 12px 0 10px;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            display: block;
+        }
         .fiche-body ol {
             margin: 10px 0 8px;
             padding-left: 20px;
@@ -311,82 +323,97 @@
 
     <!-- VUE 2 : GESTES DE PREMIERS SECOURS -->
     <div id="gestes" class="view">
+        <!-- Arrêt cardiaque -->
         <details class="fiche critique">
-            <summary>❤️ Arrêt cardiaque</summary>
+            <summary>❤️ Arrêt cardiaque & DAE</summary>
             <div class="fiche-body">
+                <img src="images/massage.png" alt="Étapes du massage cardiaque et pose du défibrillateur" class="geste-img" onerror="this.style.display='none';">
                 <ol>
                     <li>Alerter immédiatement (15 ou 112) et demander un défibrillateur (DAE).</li>
-                    <li>Commencer le <strong>massage cardiaque</strong> : compressions rapides et profondes au centre de la poitrine (100 à 120/min).</li>
-                    <li>Poser les électrodes du DAE dès son arrivée et suivre ses instructions vocales.</li>
+                    <li>Commencer le <strong>massage cardiaque</strong> : compressions rapides et profondes au centre de la poitrine (100 à 120/min, enfoncer de 5-6 cm).</li>
+                    <li>Poser les électrodes du DAE dès son arrivée et suivre scrupuleusement ses instructions vocales.</li>
                 </ol>
-                <div class="alerte-box">⚠️ Ne jamais interrompre les compressions sauf indication du défibrillateur.</div>
+                <div class="alerte-box">⚠️ Ne jamais interrompre les compressions sauf indication explicite du défibrillateur.</div>
             </div>
         </details>
 
+        <!-- Étouffement -->
         <details class="fiche critique">
             <summary>🫁 Étouffement</summary>
             <div class="fiche-body">
+                <img src="images/heimlich.png" alt="Gestes d'étouffement : claques dans le dos et méthode de Heimlich" class="geste-img" onerror="this.style.display='none';">
                 <ol>
-                    <li>Si la victime tousse ou parle : l'encourager à tousser.</li>
+                    <li>Si la victime tousse ou parle : l'encourager à tousser (ne pas taper dans le dos).</li>
                     <li>Si elle ne peut plus parler ni respirer : donner <strong>5 claques vigoureuses</strong> dans le dos, entre les omoplates.</li>
-                    <li>Si inefficace : effectuer <strong>5 compressions abdominales</strong> (méthode de Heimlich) et alterner.</li>
+                    <li>Si inefficace : effectuer <strong>5 compressions abdominales</strong> (méthode de Heimlich, tirer vers l'arrière et le haut).</li>
+                    <li>Alterner 5 claques et 5 compressions. Alerter le 15 ou 112 si l'objet ne sort pas.</li>
                 </ol>
                 <div class="alerte-box">⚠️ Ne pas taper dans le dos si la personne tousse encore.</div>
             </div>
         </details>
 
+        <!-- Hémorragie externe -->
         <details class="fiche critique">
             <summary>🩸 Hémorragie externe</summary>
             <div class="fiche-body">
+                <img src="images/hemorragie.png" alt="Étapes pour stopper une hémorragie externe" class="geste-img" onerror="this.style.display='none';">
                 <ol>
-                    <li>Appuyer <strong>fortement et directement</strong> sur la plaie (avec un tissu propre ou un gant).</li>
-                    <li>Allonger la victime et appeler le 15 ou 112.</li>
-                    <li>Maintenir la pression jusqu'à l'arrivée des secours (ou poser un pansement compressif).</li>
+                    <li>Appuyer <strong>fortement et directement</strong> sur la plaie avec un tissu propre ou une main gantée.</li>
+                    <li><strong>Allonger la victime</strong> pour prévenir l'état de choc et appeler le 15 ou 112.</li>
+                    <li>Maintenir la pression ou poser un pansement compressif si vous devez libérer vos mains.</li>
+                    <li><strong>Garrot (dernier recours)</strong> : uniquement si la compression échoue ou membre sectionné, serrer au-dessus de la plaie et noter l'heure.</li>
                 </ol>
-                <div class="alerte-box">⚠️ En dernier recours sur un membre, poser un garrot et noter l'heure.</div>
             </div>
         </details>
 
+        <!-- PLS -->
         <details class="fiche critique">
             <summary>😴 Perte de connaissance (respire)</summary>
             <div class="fiche-body">
+                <img src="images/pls.png" alt="Étapes de la position latérale de sécurité" class="geste-img" onerror="this.style.display='none';">
                 <ol>
-                    <li>Vérifier que la victime ne répond pas mais respire normalement (~10 sec).</li>
-                    <li>La placer en <strong>Position Latérale de Sécurité (PLS)</strong> pour libérer les voies aériennes.</li>
-                    <li>Alerter les secours et surveiller la respiration en continu.</li>
+                    <li>Vérifier la conscience et la respiration pendant 10 secondes.</li>
+                    <li>Si inconscient mais respire : aligner le bras proche, mettre le dos de l'autre main sous sa joue.</li>
+                    <li>Saisir le genou opposé et basculer doucement sur le côté en <strong>Position Latérale de Sécurité (PLS)</strong>.</li>
+                    <li>Stabiliser la jambe du dessus, ouvrir la bouche pour évacuer les fluides, et appeler le 15 ou 112.</li>
                 </ol>
             </div>
         </details>
 
+        <!-- Brûlures -->
         <details class="fiche moyen">
             <summary>🔥 Brûlures</summary>
             <div class="fiche-body">
+                <img src="images/brulure.png" alt="Premiers secours en cas de brûlure" class="geste-img" onerror="this.style.display='none';">
                 <ol>
-                    <li>Arroser la zone à l'<strong>eau tempérée</strong> pendant 15 à 20 minutes (sans glace).</li>
-                    <li>Retirer les vêtements/bijoux qui ne collent pas à la peau.</li>
-                    <li>Appeler le 15 en cas de brûlure étendue, profonde ou au visage.</li>
+                    <li>Refroidir immédiatement à l'<strong>eau courante tempérée</strong> (pendant 15 à 20 minutes) pour stopper la brûlure.</li>
+                    <li>Retirer bijoux, montres et vêtements qui ne collent pas à la peau.</li>
+                    <li>Protéger la zone avec un linge/pansement propre sans serrer (ou film étirable).</li>
+                    <li>Appeler le 15 ou 112 si la brûlure est étendue, profonde, au visage ou chez un enfant.</li>
                 </ol>
-                <div class="alerte-box">⚠️ Ne jamais percer les cloques ni appliquer de crème/corps gras.</div>
+                <div class="alerte-box">⚠️ Ne jamais percer les cloques, ne pas appliquer de glace ni de corps gras (huile, beurre).</div>
             </div>
         </details>
 
+        <!-- Malaise -->
         <details class="fiche moyen">
             <summary>😵 Malaise</summary>
             <div class="fiche-body">
                 <ol>
                     <li>Mettre au repos dans la position la plus confortable (assise si gêne respiratoire, allongée si vertiges).</li>
                     <li>Desserrer les vêtements et rassurer la victime.</li>
-                    <li>Poser des questions (symptômes, traitements) et appeler le 15 si signes graves (douleur poitrine, paralysie, trouble parole).</li>
+                    <li>Poser des questions (symptômes, traitements habituels) et appeler le 15 si signes graves (douleur poitrine, paralysie, trouble parole).</li>
                 </ol>
             </div>
         </details>
 
+        <!-- Plaies & traumatismes -->
         <details class="fiche moyen">
             <summary>🩹 Plaies & traumatismes</summary>
             <div class="fiche-body">
                 <ol>
                     <li>Plaie simple : nettoyer à l'eau et au savon puis protéger par un pansement.</li>
-                    <li>Suspicion de fracture : <strong>ne pas mobiliser</strong> le membre atteint, caler si besoin.</li>
+                    <li>Suspicion de fracture : <strong>ne pas mobiliser</strong> le membre atteint, caler confortablement et appeler les secours.</li>
                 </ol>
             </div>
         </details>
