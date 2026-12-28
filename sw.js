@@ -1,4 +1,4 @@
-const CACHE_NAME = 'secours-v5';
+const CACHE_NAME = 'secours-v6';
 const FILES_TO_CACHE = [
   './',
   './index.html',
@@ -8,7 +8,12 @@ const FILES_TO_CACHE = [
   './images/15.png',
   './images/18.png',
   './images/17.png',
-  './images/114.png'
+  './images/114.png',
+  './images/pls.png',
+  './images/massage.png',
+  './images/heimlich.png',
+  './images/hemorragie.png',
+  './images/brulure.png'
 ];
 
 self.addEventListener('install', (event) => {
