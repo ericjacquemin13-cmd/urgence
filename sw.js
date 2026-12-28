@@ -1,4 +1,4 @@
-const CACHE_NAME = 'secours-v4';
+const CACHE_NAME = 'secours-v5';
 const FILES_TO_CACHE = [
   './',
   './index.html',
